@@ -1,0 +1,15 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  kafka:
+    admin:
+      auto-create: false
+    listener:
+      auto-startup: false
+
+app:
+  jobs:
+    enabled: false
+  seed:
+    enabled: false
