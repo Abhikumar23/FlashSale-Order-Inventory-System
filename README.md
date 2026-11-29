@@ -248,21 +248,4 @@ even one extra unit is sold.
 * Payment and notification APIs are unauthenticated; in production they sit behind an API gateway.
 * Fixed-window rate limiting can allow a short burst at window edges.
 
-## Frontend
-`frontend/` is a React (JavaScript) + Vite + Tailwind + Axios app: shop, product detail with Buy, live order tracking
-(payment + history + notifications), and an admin Flash Sale table. See [`frontend/README.md`](frontend/README.md).
 
-## Ideas for next steps
-API gateway, Flyway, Redis stock pre-reservation, refund flow, Debezium outbox.
-
----
-
-## Resume bullets (copy and adapt)
-
-* Built **FlashSale**, a 3-service Spring Boot microservice system (Order, Payment, Notification) that sells limited stock
-  under heavy concurrency; verified **0 oversells with 1,000 parallel buyers for 100 units** using JUnit + Testcontainers and k6.
-* Implemented **atomic inventory reservation** (conditional SQL update), **idempotency keys**, and per-user locking in MySQL/JPA.
-* Designed **reliable event flow** with the **Outbox pattern**, Kafka **idempotent consumers**, retries and **dead-letter topics**.
-* Added **reservation expiry & reconciliation jobs**, an order status audit trail, and protection against late payments.
-* Used **Redis** for product caching and rate limiting, **MongoDB** for notification history, **Spring AI ChatClient** for
-  generated messages with template fallback, JWT security with roles, and **Docker Compose** for one-command deployment.
